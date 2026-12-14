@@ -635,10 +635,10 @@ class SaleOrderImport(models.TransientModel):
                         }
                     )
 
-                    import_record._context["ubl_import_done"] = True
-                    import_record._context["file_to_scan_name"] = file_to_scan.name
-                    import_record._context["ubl_file_path"] = ubl_file_path
-                    import_record._context["ubl_file_path_dest"] = ubl_file_path_dest
+                    import_record = import_record.with_context(ubl_import_done=True)
+                    import_record = import_record.with_context(file_to_scan_name=file_to_scan.name)
+                    import_record = import_record.with_context(ubl_file_path=ubl_file_path)
+                    import_record = import_record.with_context(ubl_file_path_dest=ubl_file_path_dest)
 
                     import_record.order_file_change()
                     import_record.import_order_button()
