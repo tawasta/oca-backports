@@ -33,6 +33,9 @@
                 </attribute>
             </field>
             <group name="scan_fields" position="after">
+                <div style="background: violet;" class="text-center">
+                    <span style="color: white;">INVENTORY OPTION</span>
+                </div>
                 <group
                     string="Inventory quants"
                     invisible="inventory_quant_ids == False"
@@ -371,6 +374,9 @@
                 </attribute>
             </field>
             <group name="scan_fields" position="after">
+                <div style="background: mediumpurple;" class="text-center">
+                    <span style="color: white;">REMOVE OPTION</span>
+                </div>
                 <group
                     string="Inventory quants"
                     invisible="inventory_quant_ids == False"
@@ -468,6 +474,15 @@
                                                             name="remove_quantity"
                                                         />
                                                     </span>
+<!--                                                     <span class="fw-bold mx-3 w-100"> -->
+<!--                                                         <i -->
+<!--                                                             class="fa fa-minus" -->
+<!--                                                             aria-hidden="true" -->
+<!--                                                             title="Difference quantity" -->
+<!--                                                         />&#32;&#32; <field -->
+<!--                                                             name="inventory_diff_quantity" -->
+<!--                                                         /> -->
+<!--                                                     </span> -->
                                                 </div>
                                                 <button
                                                     name="action_barcode_inventory_quant_unlink"
@@ -497,6 +512,111 @@
                                                 </button>
                                             </div>
                                         </div>
+
+                                        <div class="d-flex justify-content-end align-items-center">
+                                            Type stock quantity
+                                            <field name="add_move_quantities" widget="boolean_toggle" />
+                                        </div>
+                                        <t invisible="not add_move_quantities">
+                                            <div
+                                                class="d-flex justify-content-end align-items-center"
+                                                style="margin-top: 0.2em;"
+                                            >
+                                            <div class="column">
+                                                <button
+                                                    name="null_remove_quantity"
+                                                    type="object"
+                                                    class="btn btn-lg btn-op-rest text-white ms-1 ms-sm-1 mx-3"
+                                                >C
+                                                </button>
+
+                                                <button
+                                                    name="append_remove_quantity_0"
+                                                    type="object"
+                                                    class="btn btn-lg btn-op-rest text-white ms-1 ms-sm-1 mx-4"
+                                                >0
+                                                </button>
+                                            </div>
+                                            </div>
+
+                                            <div
+                                                class="d-flex justify-content-end align-items-center"
+                                                style="margin-top: 0.2em;"
+                                            >
+                                            <div class="column">
+                                                <button
+                                                    name="append_remove_quantity_1"
+                                                    type="object"
+                                                    class="btn btn-lg btn-op-rest text-white ms-1 ms-sm-1"
+                                                >1
+                                                </button>
+                                                <button
+                                                    name="append_remove_quantity_2"
+                                                    type="object"
+                                                    class="btn btn-lg btn-op-rest text-white ms-1 ms-sm-1 mx-1"
+                                                >2
+                                                </button>
+                                                <button
+                                                    name="append_remove_quantity_3"
+                                                    type="object"
+                                                    class="btn btn-lg btn-op-sum text-white"
+                                                >3
+                                                </button>
+                                            </div>
+                                            </div>
+
+                                            <div
+                                                class="d-flex justify-content-end align-items-center"
+                                                style="margin-top: 0.2em;"
+                                            >
+                                            <div class="column">
+                                                <button
+                                                    name="append_remove_quantity_4"
+                                                    type="object"
+                                                    class="btn btn-lg btn-op-rest text-white ms-1 ms-sm-1"
+                                                >4
+                                                </button>
+                                                <button
+                                                    name="append_remove_quantity_5"
+                                                    type="object"
+                                                    class="btn btn-lg btn-op-rest text-white ms-1 ms-sm-1 mx-1"
+                                                >5
+                                                </button>
+                                                <button
+                                                    name="append_remove_quantity_6"
+                                                    type="object"
+                                                    class="btn btn-lg btn-op-sum text-white"
+                                                >6
+                                                </button>
+                                            </div>
+                                            </div>
+
+                                            <div
+                                                class="d-flex justify-content-end align-items-center"
+                                                style="margin-top: 0.2em;"
+                                            >
+                                            <div class="column">
+                                                <button
+                                                    name="append_remove_quantity_7"
+                                                    type="object"
+                                                    class="btn btn-lg btn-op-rest text-white ms-1 ms-sm-1"
+                                                >7
+                                                </button>
+                                                <button
+                                                    name="append_remove_quantity_8"
+                                                    type="object"
+                                                    class="btn btn-lg btn-op-rest text-white ms-1 ms-sm-1 mx-1"
+                                                >8
+                                                </button>
+                                                <button
+                                                    name="append_remove_quantity_9"
+                                                    type="object"
+                                                    class="btn btn-lg btn-op-sum text-white"
+                                                >9
+                                                </button>
+                                            </div>
+                                            </div>
+                                        </t>
                                     </div>
                                 </t>
                             </templates>
