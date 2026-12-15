@@ -198,6 +198,7 @@ class StockQuant(models.Model):
         append_qty = float("".join([str(num) for num in ([str_qty] + [4])]))
         append_qty += decimal
         self.write({"remove_quantity": self.quantity - append_qty})
+        self.write({"inventory_quantity": self.quantity - self.remove_quantity})
         self.enable_current_operations()
 
     def append_remove_quantity_5(self):
@@ -206,6 +207,7 @@ class StockQuant(models.Model):
         append_qty = float("".join([str(num) for num in ([str_qty] + [5])]))
         append_qty += decimal
         self.write({"remove_quantity": self.quantity - append_qty})
+        self.write({"inventory_quantity": self.quantity - self.remove_quantity})
         self.enable_current_operations()
 
     def append_remove_quantity_6(self):
@@ -214,6 +216,7 @@ class StockQuant(models.Model):
         append_qty = float("".join([str(num) for num in ([str_qty] + [6])]))
         append_qty += decimal
         self.write({"remove_quantity": self.quantity - append_qty})
+        self.write({"inventory_quantity": self.quantity - self.remove_quantity})
         self.enable_current_operations()
 
     def append_remove_quantity_7(self):
@@ -222,6 +225,7 @@ class StockQuant(models.Model):
         append_qty = float("".join([str(num) for num in ([str_qty] + [7])]))
         append_qty += decimal
         self.write({"remove_quantity": self.quantity - append_qty})
+        self.write({"inventory_quantity": self.quantity - self.remove_quantity})
         self.enable_current_operations()
 
     def append_remove_quantity_8(self):
@@ -230,6 +234,7 @@ class StockQuant(models.Model):
         append_qty = float("".join([str(num) for num in ([str_qty] + [8])]))
         append_qty += decimal
         self.write({"remove_quantity": self.quantity - append_qty})
+        self.write({"inventory_quantity": self.quantity - self.remove_quantity})
         self.enable_current_operations()
 
     def append_remove_quantity_9(self):
@@ -238,6 +243,7 @@ class StockQuant(models.Model):
         append_qty = float("".join([str(num) for num in ([str_qty] + [9])]))
         append_qty += decimal
         self.write({"remove_quantity": self.quantity - append_qty})
+        self.write({"inventory_quantity": self.quantity - self.remove_quantity})
         self.enable_current_operations()
 
     def operation_quantities_decrease(self):
