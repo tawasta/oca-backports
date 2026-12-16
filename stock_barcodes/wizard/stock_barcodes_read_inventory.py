@@ -124,7 +124,7 @@ class WizStockBarcodesReadInventory(models.TransientModel):
         )
 
         if self.option_group_id.id == remove_option_group.id:
-            quant.remove_quantity = quant.quantity
+            quant.remove_quantity = 0
             quant.inventory_quantity = quant.quantity
 
         self.inventory_product_qty = quant.quantity
