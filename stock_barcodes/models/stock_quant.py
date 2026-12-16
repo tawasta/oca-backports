@@ -197,7 +197,7 @@ class StockQuant(models.Model):
         decimal = self.remove_quantity % 1
         append_qty = float("".join([str(num) for num in ([str_qty] + [4])]))
         append_qty += decimal
-        self.write({"remove_quantity": self.quantity - append_qty})
+        self.write({"remove_quantity": append_qty})
         self.write({"inventory_quantity": self.quantity - self.remove_quantity})
         self.enable_current_operations()
 
@@ -206,7 +206,7 @@ class StockQuant(models.Model):
         decimal = self.remove_quantity % 1
         append_qty = float("".join([str(num) for num in ([str_qty] + [5])]))
         append_qty += decimal
-        self.write({"remove_quantity": self.quantity - append_qty})
+        self.write({"remove_quantity": append_qty})
         self.write({"inventory_quantity": self.quantity - self.remove_quantity})
         self.enable_current_operations()
 
@@ -215,7 +215,7 @@ class StockQuant(models.Model):
         decimal = self.remove_quantity % 1
         append_qty = float("".join([str(num) for num in ([str_qty] + [6])]))
         append_qty += decimal
-        self.write({"remove_quantity": self.quantity - append_qty})
+        self.write({"remove_quantity": append_qty})
         self.write({"inventory_quantity": self.quantity - self.remove_quantity})
         self.enable_current_operations()
 
@@ -224,7 +224,7 @@ class StockQuant(models.Model):
         decimal = self.remove_quantity % 1
         append_qty = float("".join([str(num) for num in ([str_qty] + [7])]))
         append_qty += decimal
-        self.write({"remove_quantity": self.quantity - append_qty})
+        self.write({"remove_quantity": append_qty})
         self.write({"inventory_quantity": self.quantity - self.remove_quantity})
         self.enable_current_operations()
 
@@ -233,7 +233,7 @@ class StockQuant(models.Model):
         decimal = self.remove_quantity % 1
         append_qty = float("".join([str(num) for num in ([str_qty] + [8])]))
         append_qty += decimal
-        self.write({"remove_quantity": self.quantity - append_qty})
+        self.write({"remove_quantity": append_qty})
         self.write({"inventory_quantity": self.quantity - self.remove_quantity})
         self.enable_current_operations()
 
@@ -242,13 +242,13 @@ class StockQuant(models.Model):
         decimal = self.remove_quantity % 1
         append_qty = float("".join([str(num) for num in ([str_qty] + [9])]))
         append_qty += decimal
-        self.write({"remove_quantity": self.quantity - append_qty})
+        self.write({"remove_quantity": append_qty})
         self.write({"inventory_quantity": self.quantity - self.remove_quantity})
         self.enable_current_operations()
 
     def operation_quantities_decrease(self):
-        self.write({"remove_quantity": self.remove_quantity - 1})
-        self.write({"inventory_quantity": self.remove_quantity})
+        self.write({"remove_quantity": self.remove_quantity + 1})
+        self.write({"inventory_quantity": self.quantity - self.remove_quantity})
         self.enable_current_operations()
 
     def operation_quantities_rest(self):
@@ -268,13 +268,13 @@ class StockQuant(models.Model):
         )
 
         for quant in self:
-            quant.remove_quantity = quant.quantity
+            quant.remove_quantity = 0
             quant.add_move_quantities = False
         return res
 
     @api.onchange("inventory_quantity_auto_apply")
     def onchange_auto_apply_quantity(self):
-        self.remove_quantity = self.inventory_quantity_auto_apply
+        self.remove_quantity = 0
 
     @api.model
     def _get_forbidden_fields_write(self):

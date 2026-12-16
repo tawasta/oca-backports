@@ -465,6 +465,7 @@
                                                             name="quantity"
                                                         />
                                                     </span>
+                                                    <span>Qty to remove:</span>
                                                     <span class="fw-bold mx-3 w-100">
                                                         <i
                                                             class="fa fa-hourglass-half"
