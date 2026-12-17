@@ -43,7 +43,7 @@ class PrivacyActivity(models.Model):
     )
     default_consent = fields.Boolean(
         string="Accepted by default",
-        help="Should we assume the subject has accepted if we receive no " "response?",
+        help="Should we assume the subject has accepted if we receive no response?",
     )
 
     # Hidden helpers help user design new templates
