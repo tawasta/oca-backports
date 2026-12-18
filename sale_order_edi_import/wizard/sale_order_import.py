@@ -266,6 +266,31 @@ class SaleOrderImport(models.TransientModel):
         partner_invoicing_error_info = False
         product_error_info = False
 
+        edicode = False
+        vat = False
+
+        if not partner:
+            # Frist still try to search by Edicode with schemeID
+            scheme_values = []
+            scheme_values = parsed_order["partner"].get("id_number", [])
+
+            for value_scheme in scheme_values:
+                if len(value_scheme) == 2:
+                    value, scheme = (
+                        value_scheme.get("value", False),
+                        value_scheme.get("schemeID", False),
+                    )
+                    if value and scheme:
+                        if scheme == "ISO 6523":
+                            edicode = value
+                        elif scheme == "FI:ORGNR":
+                            vat = value
+
+            if edicode and vat:
+                partner = self.env["res.partner"].search(
+                    [("edicode", "=", edicode), ("vat", "=", vat)]
+                )
+
         if not partner:
             error_partner = self.env["res.partner"].search(
                 [("is_error_partner", "=", True)]
@@ -283,6 +308,7 @@ class SaleOrderImport(models.TransientModel):
                 "information extracted from the business document:\n"
                 "Name: {name} \n"
                 "VAT number: {vat} \n"
+                "Edicode: {edicode} \n"
                 "Reference: {ref} \n"
                 "E-mail: {email} \n"
                 "Street: {street} \n"
@@ -292,7 +318,8 @@ class SaleOrderImport(models.TransientModel):
                 "Country code: {country} \n".format(
                     label=parsed_order["partner"].get("type_label") or "",
                     name=parsed_order["partner"].get("name") or "",
-                    vat=parsed_order["partner"].get("vat") or "",
+                    vat=parsed_order["partner"].get("vat") or vat or "",
+                    edicode=edicode or "",
                     ref=parsed_order["partner"].get("ref") or "",
                     email=parsed_order["partner"].get("email") or "",
                     street=parsed_order["partner"].get("street") or "",
@@ -636,9 +663,15 @@ class SaleOrderImport(models.TransientModel):
                     )
 
                     import_record = import_record.with_context(ubl_import_done=True)
-                    import_record = import_record.with_context(file_to_scan_name=file_to_scan.name)
-                    import_record = import_record.with_context(ubl_file_path=ubl_file_path)
-                    import_record = import_record.with_context(ubl_file_path_dest=ubl_file_path_dest)
+                    import_record = import_record.with_context(
+                        file_to_scan_name=file_to_scan.name
+                    )
+                    import_record = import_record.with_context(
+                        ubl_file_path=ubl_file_path
+                    )
+                    import_record = import_record.with_context(
+                        ubl_file_path_dest=ubl_file_path_dest
+                    )
 
                     import_record.order_file_change()
                     import_record.import_order_button()
