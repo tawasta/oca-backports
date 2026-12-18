@@ -274,22 +274,23 @@ class SaleOrderImport(models.TransientModel):
             scheme_values = []
             scheme_values = parsed_order["partner"].get("id_number", [])
 
-            for value_scheme in scheme_values:
-                if len(value_scheme) == 2:
-                    value, scheme = (
-                        value_scheme.get("value", False),
-                        value_scheme.get("schemeID", False),
-                    )
-                    if value and scheme:
-                        if scheme == "ISO 6523":
-                            edicode = value
-                        elif scheme == "FI:ORGNR":
-                            vat = value
+            if scheme_values:
+                for value_scheme in scheme_values:
+                    if len(value_scheme) == 2:
+                        value, scheme = (
+                            value_scheme.get("value", False),
+                            value_scheme.get("schemeID", False),
+                        )
+                        if value and scheme:
+                            if scheme == "ISO 6523":
+                                edicode = value
+                            elif scheme == "FI:ORGNR":
+                                vat = value
 
-            if edicode and vat:
-                partner = self.env["res.partner"].search(
-                    [("edicode", "=", edicode), ("vat", "=", vat)]
-                )
+                if edicode and vat:
+                    partner = self.env["res.partner"].search(
+                        [("edicode", "=", edicode), ("vat", "=", vat)]
+                    )
 
         if not partner:
             error_partner = self.env["res.partner"].search(
@@ -348,12 +349,16 @@ class SaleOrderImport(models.TransientModel):
         so_vals = soo.play_onchanges(so_vals, ["partner_id"])
         so_vals["order_line"] = []
         if parsed_order.get("ship_to"):
-            shipping_partner = bdio._match_shipping_partner(
-                parsed_order["ship_to"],
-                partner,
-                parsed_order["chatter_msg"],
-                raise_exception=False,
-            )
+            shipping_partner = self.search_shipping_with_scheme(
+                    parsed_order.get("ship_to"))
+
+            if not shipping_partner:
+                shipping_partner = bdio._match_shipping_partner(
+                    parsed_order["ship_to"],
+                    partner,
+                    parsed_order["chatter_msg"],
+                    raise_exception=False,
+                )
 
         parsed_shipping_partner = parsed_order.get("ship_to")
 
@@ -536,6 +541,34 @@ class SaleOrderImport(models.TransientModel):
         )
         so_vals.update(defaults)
         return so_vals
+
+    def search_shipping_with_scheme(self, shipping_dict):
+        edicode = False
+        vat = False
+        shipping_id = False
+
+        # Frist still try to search by Edicode with schemeID
+        scheme_values = []
+        scheme_values = shipping_dict.get("id_number", [])
+
+        if scheme_values:
+            for value_scheme in scheme_values:
+                if len(value_scheme) == 2:
+                    value, scheme = (
+                        value_scheme.get("value", False),
+                        value_scheme.get("schemeID", False),
+                    )
+                    if value and scheme:
+                        if scheme == "ISO 6523":
+                            edicode = value
+                        elif scheme == "FI:ORGNR":
+                            vat = value
+
+            if edicode and vat:
+                shipping_id = self.env["res.partner"].search(
+                    [("edicode", "=", edicode), ("vat", "=", vat)]
+                )
+        return shipping_id
 
     def _validate_currency(self, partner, currency):
         if partner.property_product_pricelist.currency_id != currency:
@@ -805,7 +838,7 @@ class SaleOrderImport(models.TransientModel):
         if not order:
             return False
         order.action_update_prices()
-        ctx = self._context
+        ctx = self.env.context
         if ctx.get("ubl_import_done", False):
             order.ubl_import_done = True
         file_to_scan_name, ubl_file_path, ubl_file_path_dest = (
