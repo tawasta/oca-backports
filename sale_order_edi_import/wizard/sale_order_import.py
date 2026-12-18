@@ -545,6 +545,7 @@ class SaleOrderImport(models.TransientModel):
     def search_shipping_with_scheme(self, shipping_dict):
         edicode = False
         vat = False
+        ref = False
         shipping_id = False
 
         # Frist still try to search by Edicode with schemeID
@@ -563,10 +564,17 @@ class SaleOrderImport(models.TransientModel):
                             edicode = value
                         elif scheme == "FI:ORGNR":
                             vat = value
+                        elif scheme == "ZZZ":
+                            ref = value
 
             if edicode and vat:
                 shipping_id = self.env["res.partner"].search(
-                    [("edicode", "=", edicode), ("vat", "=", vat)]
+                    [
+                        ("edicode", "=", edicode),
+                        "|",
+                        ("vat", "=", vat),
+                        ("ref", "=", ref),
+                    ]
                 )
         return shipping_id
 
