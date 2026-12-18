@@ -3,7 +3,7 @@
 
 {
     "name": "Sale Order EDI Import",
-    "version": "19.0.1.0.2",
+    "version": "19.0.1.0.3",
     "category": "Sales Management",
     "license": "AGPL-3",
     "summary": "Import RFQ or sale orders from files",
