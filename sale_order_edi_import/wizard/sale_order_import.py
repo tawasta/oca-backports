@@ -567,7 +567,7 @@ class SaleOrderImport(models.TransientModel):
                         elif scheme == "ZZZ":
                             ref = value
 
-            if edicode and vat:
+            if edicode and (vat or ref):
                 shipping_id = self.env["res.partner"].search(
                     [
                         ("edicode", "=", edicode),
