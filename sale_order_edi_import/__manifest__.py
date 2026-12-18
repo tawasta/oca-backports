@@ -3,7 +3,7 @@
 
 {
     "name": "Sale Order EDI Import",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "category": "Sales Management",
     "license": "AGPL-3",
     "summary": "Import RFQ or sale orders from files",
@@ -14,6 +14,7 @@
         "sale_commercial_partner",
         # OCA/edi
         "base_business_document_import",
+        "l10n_fi_edicode",
         # OCA/server-tools
         "onchange_helper",
         # TODO: this dependency should be removed
