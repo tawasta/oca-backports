@@ -249,13 +249,6 @@ class SaleOrderImport(models.TransientModel):
 
         if default_ubl_partner:
             partner = default_ubl_partner
-        else:
-            partner = bdio._match_partner(
-                parsed_order["partner"],
-                parsed_order["chatter_msg"],
-                partner_type="customer",
-                raise_exception=False,
-            )
 
         error_partner = False
         error_invoicing = False
@@ -291,6 +284,14 @@ class SaleOrderImport(models.TransientModel):
                     partner = self.env["res.partner"].search(
                         [("edicode", "=", edicode), ("vat", "=", vat)]
                     )
+
+        if not partner:
+            partner = bdio._match_partner(
+                parsed_order["partner"],
+                parsed_order["chatter_msg"],
+                partner_type="customer",
+                raise_exception=False,
+            )
 
         if not partner:
             error_partner = self.env["res.partner"].search(
