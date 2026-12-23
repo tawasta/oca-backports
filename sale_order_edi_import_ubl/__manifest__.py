@@ -9,7 +9,12 @@
     "summary": "Import UBL XML sale order files",
     "author": "Akretion,Camptocamp,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/edi",
-    "depends": ["sale_order_edi_import", "base_ubl_parse", "partner_mobile"],
+    "depends": [
+        "sale_order_consignment",
+        "sale_order_edi_import",
+        "base_ubl_parse",
+        "partner_mobile",
+    ],
     "demo": ["demo/demo_data.xml"],
     "installable": True,
 }
