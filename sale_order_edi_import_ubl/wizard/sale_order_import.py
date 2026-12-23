@@ -134,6 +134,14 @@ class SaleOrderImport(models.TransientModel):
         if company_dict_full.get("vat"):
             company_dict = {"vat": company_dict_full["vat"]}
         delivery_xpath = xml_root.xpath(f"/{root_name}/cac:Delivery", namespaces=ns)
+
+        delivery_location_xpath = xml_root.xpath(f"/{root_name}/cac:Delivery/cac:DeliveryLocation/cbc:ID", namespaces=ns)
+        id_numbers = []
+        for id_node in delivery_location_xpath:
+            id_numbers.append(
+                {"value": id_node.text, "schemeID": id_node.attrib.get("schemeID")}
+            )
+
         shipping_dict = {}
         delivery_dict = {}
         if delivery_xpath:
@@ -183,6 +191,7 @@ class SaleOrderImport(models.TransientModel):
             "lines": res_lines,
             "doc_type": doc_type,
             "delivery_detail": delivery_dict,
+            "delivery_location": id_numbers,
         }
         # Stupid hack to remove invalid VAT of sample files
         if res["partner"]["vat"] in ["SE1234567801", "12356478", "DK12345678"]:

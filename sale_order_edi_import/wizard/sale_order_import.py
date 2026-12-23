@@ -347,6 +347,20 @@ class SaleOrderImport(models.TransientModel):
         if validated == "abort":
             return False
 
+        if parsed_order.get("delivery_location", []):
+            scheme_values = []
+            scheme_values = parsed_order.get("delivery_location", [])
+
+            for value_scheme in scheme_values:
+                if len(value_scheme) == 2:
+                    value, scheme = (
+                        value_scheme.get("value", False),
+                        value_scheme.get("schemeID", False),
+                    )
+                    if value and scheme:
+                        if scheme == "ISO 6523":
+                            so_vals["consignment_number"] = value
+
         so_vals = soo.play_onchanges(so_vals, ["partner_id"])
         so_vals["order_line"] = []
         if parsed_order.get("ship_to"):
